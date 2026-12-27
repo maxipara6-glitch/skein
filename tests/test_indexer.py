@@ -19,6 +19,7 @@ from skein.ignore import (
 )
 from skein.queries import Graph
 from skein.storage import load_graph, read_stats
+from skein.errors import SkeinError
 from skein.watch import watch_repo
 
 
@@ -429,6 +430,27 @@ class WatchTests(unittest.TestCase):
             self.assertEqual(len(lines), 3)
             self.assertEqual(lines[-1], "watch stopped.")
             self.assertEqual(sleeps, [0.01, 0.01])
+
+    def test_watch_rejects_non_positive_interval(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for interval in (0, -0.5):
+                with self.assertRaises(SkeinError) as ctx:
+                    watch_repo(tmp, interval=interval, once=True, emit=lambda line: None)
+                self.assertIn("--interval must be greater than zero", str(ctx.exception))
+
+    def test_watch_json_interrupt_does_not_emit_stop_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_files(root, {"a.py": "def hello():\n    return 1\n"})
+            lines = []
+
+            def fake_sleep(seconds):
+                raise KeyboardInterrupt
+
+            rc = watch_repo(root, json_output=True, emit=lines.append, sleep=fake_sleep)
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(lines), 1)
+            self.assertEqual(json.loads(lines[0])["files_scanned"], 1)
 
 
 if __name__ == "__main__":
