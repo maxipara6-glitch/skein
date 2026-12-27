@@ -58,7 +58,7 @@ Measured on three trees with skein 0.1.0:
 |---|---|---|---|---|---|
 | `examples/sample-repo` (Python, TS, Go, Rust, docs) | 17 | 253 | 74 | 128 | 159,744 bytes (0.16 MB) |
 | `docs/demo/threaddesk` (12 Python modules + docs) | 14 | 972 | 105 | 475 | 303,104 bytes (0.30 MB) |
-| `skein/` + `extras/` + `examples/` | 50 | 9,312 | 330 | 2,719 | 1,265,664 bytes (1.27 MB) |
+| `skein/` + `extras/` + `examples/` | 50 | 10,130 | 356 | 2,946 | 1,343,488 bytes (1.28 MB) |
 
 Size tracks nodes, edges, and cached per-file facts, not source bytes: the `files.facts` column stores the JSON needed for incremental re-indexing, and it is the largest single contributor. Call-heavy code compresses worse than dense class hierarchies. Expect roughly **0.15–0.35 MB per 1,000 lines of source** once a tree is past the fixed overhead; a 100k-line codebase lands in the low tens of megabytes.
 
