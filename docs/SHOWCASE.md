@@ -209,7 +209,7 @@ mkdir -p /tmp/skein-self && cp -r skein extras examples /tmp/skein-self/ && cd /
 skein index . && skein outline skein/resolver.py
 ```
 
-On that tree (this repository's `skein/` package, `extras/`, and `examples/`: 50 files, 9,312 lines) the index run reported **330 nodes, 2,719 edges**, and **1.27 MB** (1,265,664 bytes) of SQLite in about 0.7 s. Line numbers and counts were captured with skein 0.1.0; re-run the two commands to refresh them on a later checkout.
+On that tree (this repository's `skein/` package, `extras/`, and `examples/`: 50 files, 10,130 lines) the index run reported **356 nodes, 2,946 edges**, and **1.28 MB** (1,343,488 bytes) of SQLite in about 0.7 s. Line numbers and counts were captured with skein 0.1.0; re-run the two commands to refresh them on a later checkout.
 
 ---
 
